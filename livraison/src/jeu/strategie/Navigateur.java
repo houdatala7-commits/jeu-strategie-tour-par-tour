@@ -46,8 +46,7 @@ public class Navigateur {
             Position courant = file.poll();
             for (Direction d : Direction.orthogonales()) {
                 Position suivant = courant.decale(d);
-                if (vus.contains(suivant) || !vue.estDansGrille(suivant)
-                        || vue.getType(suivant) == TypeCase.MUR || estDangereuse(vue, suivant)) {
+                if (vus.contains(suivant) || !vue.estDansGrille(suivant)|| vue.getType(suivant) == TypeCase.MUR || estDangereuse(vue, suivant)) {
                     continue;
                 }
                 vus.add(suivant);
