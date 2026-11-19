@@ -3,13 +3,11 @@ package jeu.modele.regle;
 /**
  * Écouteur de la partie (pattern Observer).
  *
- * <p>Les vues (fenêtres, table des combattants...) implémentent cette interface
- * et s'abonnent à la  Partie avec  Partie ajouterEcouteur(EcouteurPartie).
+ * Les vues (fenêtres, table des combattants...) implémentent cette interface
+ * et s'abonnent à la  Partie avec  Partie.ajouterEcouteur(EcouteurPartie).
  * La partie les prévient à chaque événement, sans jamais connaître leur type réel :
- * le modèle reste donc totalement indépendant de l'interface graphique.</p>
+ * le modèle reste donc totalement indépendant de l'interface graphique.
  *
- * <p>Interface fonctionnelle : on peut l'implémenter avec une lambda,
- * par exemple {@code partie.ajouterEcouteur(e -> System.out.println(e))}.</p>
  *
  * @author MOALI & TALAMALEK
  */
