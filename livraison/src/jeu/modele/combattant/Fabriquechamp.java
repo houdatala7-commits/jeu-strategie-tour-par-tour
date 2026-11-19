@@ -7,7 +7,7 @@ package jeu.modele.combattant;
  *
  * @author MOALI & TALAMALEK
  */
-public class Fabriquechamp extends FabriqueBase {
+public class FabriqueChamp extends FabriqueBase {
 
     /**
      * L'énergie est fixée à 150, indépendamment de la base.

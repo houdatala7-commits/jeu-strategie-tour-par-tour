@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jeu>
+    <grille largeur="15" hauteur="15"/>
+    <regles energie="100"
+            coutDeplacement="1" coutBouclier="3"
+            degatsTir="10" degatsExplosion="25"
+            porteeTir="4" delaiBombe="3"
+            energiePastille="15"/>
+    <remplissage type="aleatoire" murs="20" pastilles="10"/>
+    <graine valeur="42"/>
+    <joueurs>
+        <joueur nom="Alice" profil="champion" strategie="humain"/>
+        <joueur nom="Robot1" profil="equilibre" strategie="chasseur"/>
+        <joueur nom="Bob" profil="champion" strategie="humain"/>
+        <joueur nom="Robot2" profil="equilibre" strategie="aleatoire"/>
+    </joueurs>
+</jeu>

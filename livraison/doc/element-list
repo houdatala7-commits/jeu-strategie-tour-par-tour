@@ -1,0 +1,12 @@
+jeu
+jeu.config
+jeu.controleur
+jeu.modele.action
+jeu.modele.combattant
+jeu.modele.element
+jeu.modele.plateau
+jeu.modele.regle
+jeu.modele.vision
+jeu.modele.zone
+jeu.strategie
+jeu.vue

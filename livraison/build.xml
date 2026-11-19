@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="jeu" default="compile" basedir=".">
+
+    <property name="src.dir"   value="src"/>
+    <property name="build.dir" value="build/classes"/>
+    <property name="dist.dir"  value="dist"/>
+    <property name="doc.dir"   value="doc"/>
+    <property name="main.class" value="jeu.Main"/>
+    <property name="config"    value="config.xml"/>
+
+    <!-- Compile seulement : ant compile -->
+    <target name="compile" description="Compile les sources">
+        <mkdir dir="${build.dir}"/>
+        <javac srcdir="${src.dir}" destdir="${build.dir}"
+               includeantruntime="false" encoding="UTF-8" debug="true"/>
+    </target>
+
+    <!-- Lance le jeu : ant run (compile d'abord si besoin) -->
+    <target name="run" depends="compile" description="Lance le jeu (Main)">
+        <java classname="${main.class}" classpath="${build.dir}"
+              fork="true" dir="${basedir}">
+            <arg value="${config}"/>
+        </java>
+    </target>
+
+    <!-- Fabrique dist/jeu.jar : ant jar -->
+    <target name="jar" depends="compile" description="Crée dist/jeu.jar">
+        <mkdir dir="${dist.dir}"/>
+        <jar destfile="${dist.dir}/jeu.jar">
+            <fileset dir="${build.dir}"/>
+            <fileset dir="${src.dir}" includes="assets/**"/>
+            <manifest>
+                <attribute name="Main-Class" value="${main.class}"/>
+            </manifest>
+        </jar>
+        <copy file="config.xml" todir="${dist.dir}"/>
+    </target>
+
+    <!-- Lance le jar depuis dist : ant run-jar -->
+    <target name="run-jar" depends="jar" description="Lance dist/jeu.jar">
+        <java jar="${dist.dir}/jeu.jar" fork="true" dir="${dist.dir}"/>
+    </target>
+
+    <!-- Javadoc : ant doc -->
+    <target name="doc" description="Génère la Javadoc dans doc/">
+        <mkdir dir="${doc.dir}"/>
+        <javadoc sourcepath="${src.dir}" destdir="${doc.dir}" packagenames="jeu.*"
+                 author="true" encoding="UTF-8" charset="UTF-8" docencoding="UTF-8"/>
+    </target>
+
+    <target name="clean" description="Supprime build/ et dist/">
+        <delete dir="build"/>
+        <delete dir="${dist.dir}"/>
+    </target>
+
+</project>
