@@ -1,0 +1,4 @@
+livraison/doc/
+livraison/dist/
+build/
+*.class
